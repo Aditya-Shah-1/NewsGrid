@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "NewsGrid",
-    "slug": "NewsGrid",
+    "slug": "newsgrid",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -13,13 +13,14 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#06111e",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.adityashah1sorganization.newsgrid"
     },
     "web": {
       "output": "static",
@@ -38,11 +39,26 @@
             "backgroundColor": "#000000"
           }
         }
-      ]
+      ],
+      "expo-secure-store",
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "ea8f8f1a-87b6-4973-ab1e-a9aacf009ac8"
+      }
+    },
+    "owner": "adityashah1s-organization",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/ea8f8f1a-87b6-4973-ab1e-a9aacf009ac8"
     }
   }
 }

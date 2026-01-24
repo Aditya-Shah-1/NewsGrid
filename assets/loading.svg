@@ -1,0 +1,106 @@
+<svg width="200" height="200" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    /* Blue background - Increased size for a fuller look */
+    .bg-plate { fill: #365272ff; rx: 16; }
+    
+    /* The outer frame - stays visible for the majority of the loop */
+    .grid-frame { 
+      stroke: #FDF5E6; 
+      stroke-width: 4; 
+      fill: none; 
+      stroke-linecap: round; 
+      stroke-linejoin: round;
+      stroke-dasharray: 280;
+      stroke-dashoffset: 280;
+      animation: drawFrame 1.6s infinite ease-in-out;
+    }
+
+    /* Vertical Lines - Build Left to Right */
+    .line-v {
+      stroke: #FDF5E6;
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-dasharray: 70;
+      stroke-dashoffset: 70;
+      animation: buildLine 1.6s infinite ease-in-out;
+    }
+    .lv1 { animation-delay: 0.1s; }
+    .lv2 { animation-delay: 0.2s; }
+
+    /* Horizontal Lines - Build Top to Bottom */
+    .line-h {
+      stroke: #FDF5E6;
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-dasharray: 70;
+      stroke-dashoffset: 70;
+      animation: buildLine 1.6s infinite ease-in-out;
+    }
+    .lh1 { animation-delay: 0.1s; }
+    .lh2 { animation-delay: 0.2s; }
+
+    /* Inner red squares - Faster "pop" sequence */
+    .inner-square {
+      fill: #EF3333;
+      transform-origin: center;
+      opacity: 0;
+      animation: popIn 1.6s infinite ease-in-out;
+    }
+
+    /* Condensed delays for a faster fill effect */
+    .s1 { animation-delay: 0.2s; }
+    .s2, .s4 { animation-delay: 0.3s; }
+    .s3, .s5, .s7 { animation-delay: 0.4s; }
+    .s6, .s8 { animation-delay: 0.5s; }
+    .s9 { animation-delay: 0.6s; }
+
+    @keyframes drawFrame {
+      0% { stroke-dashoffset: 280; opacity: 0; }
+      15% { opacity: 1; stroke-dashoffset: 0; }
+      45% { opacity: 1; stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+
+    @keyframes buildLine {
+      0% { stroke-dashoffset: 70; opacity: 0; }
+      20% { opacity: 1; stroke-dashoffset: 0; }
+      45% { opacity: 1; stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0); }
+      20% { opacity: 1; transform: scale(1.15); }
+      30% { opacity: 1; transform: scale(1); }
+      45% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(0.5); }
+    }
+  </style>
+
+  <!-- Background Layer - Now expanded to 96x96 to fill most of the canvas -->
+  <rect class="bg-plate" x="2" y="2" width="96" height="96" />
+
+  <!-- Animated Inner Squares (Red) - Re-aligned for the larger grid -->
+  <g>
+    <rect class="inner-square s1" x="17" y="17" width="20" height="20" rx="2" />
+    <rect class="inner-square s2" x="40" y="17" width="20" height="20" rx="2" />
+    <rect class="inner-square s3" x="63" y="17" width="20" height="20" rx="2" />
+    <rect class="inner-square s4" x="17" y="40" width="20" height="20" rx="2" />
+    <rect class="inner-square s5" x="40" y="40" width="20" height="20" rx="2" />
+    <rect class="inner-square s6" x="63" y="40" width="20" height="20" rx="2" />
+    <rect class="inner-square s7" x="17" y="63" width="20" height="20" rx="2" />
+    <rect class="inner-square s8" x="40" y="63" width="20" height="20" rx="2" />
+    <rect class="inner-square s9" x="63" y="63" width="20" height="20" rx="2" />
+  </g>
+
+  <!-- Outer Frame - Expanded to 70x70 -->
+  <rect class="grid-frame" x="15" y="15" width="70" height="70" rx="8" />
+
+  <!-- Vertical Lines (Drawing Left to Right) -->
+  <line class="line-v lv1" x1="38" y1="15" x2="38" y2="85" />
+  <line class="line-v lv2" x1="61" y1="15" x2="61" y2="85" />
+
+  <!-- Horizontal Lines (Drawing Top to Bottom) -->
+  <line class="line-h lh1" x1="15" y1="38" x2="85" y2="38" />
+  <line class="line-h lh2" x1="15" y1="61" x2="85" y2="61" />
+</svg>
